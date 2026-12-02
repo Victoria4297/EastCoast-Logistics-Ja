@@ -1,0 +1,1641 @@
+```html
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EastCoast Express JA | US &amp; UK Shipping to Portland, St. Mary &amp; Island-Wide</title>
+  <!-- Tailwind CSS via CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <!-- Lucide Icons via CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+          },
+          colors: {
+            ocean: {
+              950: '#041E2B',
+              900: '#072E42',
+              800: '#0C4663',
+              700: '#105E85',
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <style>
+    /* Smooth custom scrollbars and transitions */
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-track { background: #f1f5f9; }
+    ::-webkit-scrollbar-thumb { background: #94a3b8; border-radius: 9999px; }
+    ::-webkit-scrollbar-thumb:hover { background: #64748b; }
+
+    .banner-slide {
+      transition: opacity 0.55s ease-in-out, transform 0.55s ease-in-out;
+    }
+    .vertical-tab-text {
+      writing-mode: vertical-rl;
+      text-orientation: mixed;
+    }
+  </style>
+</head>
+<body id="app-body" class="bg-sky-50/40 text-slate-900 font-sans antialiased selection:bg-emerald-600 selection:text-white min-h-screen flex flex-col transition-colors duration-500">
+
+  <!-- Toast Notification Stack -->
+  <div id="toast-container" class="fixed bottom-24 right-5 z-50 flex flex-col gap-2 max-w-sm w-full pointer-events-none px-4 sm:px-0"></div>
+
+  <!-- ===================================================================== -->
+  <!-- TOP UTILITY BAR                                                       -->
+  <!-- ===================================================================== -->
+  <div id="top-utility-bar" class="bg-ocean-950 text-cyan-100 text-xs py-2 px-4 sm:px-6 lg:px-10 border-b border-cyan-900/60 transition-colors duration-500">
+    <div class="w-full max-w-[1600px] mx-auto flex flex-wrap items-center justify-between gap-2">
+      <div class="flex items-center gap-4">
+        <span class="inline-flex items-center gap-1.5 text-emerald-400 font-semibold">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          US Miami &amp; UK London Air Cargo Departing Twice Weekly
+        </span>
+        <span class="hidden xl:inline text-cyan-800">|</span>
+        <span class="hidden xl:inline text-cyan-200/80">Serving Portland &amp; St. Mary + All 14 Parishes via Knutsford Express</span>
+      </div>
+      <div class="flex items-center gap-4">
+        <a href="mailto:support@eastcoastexpressja.com" class="hidden md:inline-flex items-center gap-1 text-cyan-200 hover:text-emerald-300 transition">
+          <i data-lucide="mail" class="w-3.5 h-3.5 text-emerald-400"></i>
+          support@eastcoastexpressja.com
+        </a>
+        <span class="hidden md:inline text-cyan-800">|</span>
+        <span class="text-cyan-200">FX: <strong class="text-white" id="topbar-fx">1 USD = 158.50 JMD</strong></span>
+        <button onclick="navigateTo('addresses')" class="bg-emerald-600/25 border border-emerald-500/40 text-emerald-300 hover:bg-emerald-600/40 px-2.5 py-0.5 rounded-md font-mono font-bold transition">
+          SUITE: STM-8492
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN FULL-WIDTH HEADER WITH 3-LINE HAMBURGER & CALCULATOR TRIGGER     -->
+  <!-- ===================================================================== -->
+  <header id="main-header" class="sticky top-0 z-40 bg-gradient-to-r from-ocean-900 via-sky-900 to-teal-900 text-white shadow-lg border-b border-teal-700/40 transition-all duration-500">
+    <div class="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10">
+      <div class="flex items-center justify-between h-16 sm:h-18 gap-3">
+
+        <!-- Left: 3-Line Hamburger Main Side Menu Button + Brand Logo -->
+        <div class="flex items-center gap-3 sm:gap-4">
+          <button
+            onclick="toggleSideMenu()"
+            aria-label="Open Main Navigation Drawer"
+            class="p-2.5 rounded-xl bg-white/10 hover:bg-white/20 border border-white/15 text-white transition flex items-center gap-2 focus:outline-none focus:ring-2 focus:ring-emerald-400"
+          >
+            <!-- Classic 3-Line Hamburger Icon -->
+            <div class="w-5 h-4 flex flex-col justify-between">
+              <span class="block h-0.5 w-full bg-emerald-400 rounded-full"></span>
+              <span class="block h-0.5 w-full bg-white rounded-full"></span>
+              <span class="block h-0.5 w-4 bg-cyan-300 rounded-full"></span>
+            </div>
+            <span class="hidden sm:inline text-xs font-bold uppercase tracking-wider text-cyan-100">Menu</span>
+          </button>
+
+          <button onclick="navigateTo('home')" class="flex items-center gap-3 text-left group focus:outline-none">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-teal-600 flex items-center justify-center shadow-md group-hover:scale-105 transition">
+              <i data-lucide="ship" class="w-6 h-6 text-white"></i>
+            </div>
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span class="font-black text-lg sm:text-xl tracking-tight text-white">EastCoast</span>
+                <span class="font-black text-lg sm:text-xl tracking-tight text-emerald-400">Express</span>
+                <span class="text-[10px] font-extrabold uppercase tracking-wider bg-cyan-500/25 border border-cyan-400/40 text-cyan-200 px-1.5 py-0.5 rounded">JA</span>
+              </div>
+              <p class="text-[11px] text-cyan-200/80 leading-none hidden sm:block">US &amp; UK Forwarding • Portland • St. Mary • Island-Wide</p>
+            </div>
+          </button>
+        </div>
+
+        <!-- Center: Wide Quick Tracking Search Bar -->
+        <form onsubmit="handleQuickTrack(event)" class="hidden md:flex flex-1 max-w-md lg:max-w-lg mx-4">
+          <div class="relative w-full flex items-center">
+            <i data-lucide="search" class="w-4 h-4 text-cyan-300 absolute left-3.5"></i>
+            <input
+              type="text"
+              id="header-track-input"
+              placeholder="Track package (e.g. ECE-88412, ECE-90124)..."
+              class="w-full pl-10 pr-24 py-2 rounded-xl bg-ocean-950/70 text-white placeholder-cyan-300/60 border border-cyan-700/50 focus:border-emerald-400 focus:outline-none text-xs sm:text-sm"
+            />
+            <button type="submit" class="absolute right-1.5 bg-emerald-600 hover:bg-emerald-500 text-white text-xs font-bold px-3 py-1.5 rounded-lg transition">
+              Track
+            </button>
+          </div>
+        </form>
+
+        <!-- Right: Active Page Theme Indicator + Pull-Out Calculator Trigger + Quick Account -->
+        <div class="flex items-center gap-2.5">
+          <span id="active-theme-badge" class="hidden xl:inline-flex items-center gap-1.5 text-[11px] font-bold px-3 py-1.5 rounded-xl bg-white/10 border border-white/15 text-emerald-300">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            Theme: Ocean &amp; Emerald
+          </span>
+
+          <!-- Pull-Out Calculator Tab Button -->
+          <button
+            onclick="toggleCalculatorDrawer()"
+            class="bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-white px-3.5 sm:px-4 py-2 rounded-xl text-xs sm:text-sm font-extrabold shadow-md transition flex items-center gap-2 border border-emerald-300/30"
+          >
+            <i data-lucide="calculator" class="w-4 h-4"></i>
+            <span>Shipping Calculator</span>
+          </button>
+
+          <button
+            onclick="navigateTo('packages')"
+            class="hidden sm:inline-flex items-center gap-1.5 bg-white/10 hover:bg-white/20 text-white px-3.5 py-2 rounded-xl text-xs font-bold border border-white/15 transition"
+          >
+            <i data-lucide="boxes" class="w-4 h-4 text-cyan-300"></i>
+            <span>My Packages</span>
+            <span id="header-pkg-count" class="bg-emerald-500 text-ocean-950 font-black text-[10px] px-1.5 py-0.5 rounded-full">4</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ===================================================================== -->
+  <!-- FIXED RIGHT-EDGE PULL-OUT CALCULATOR HANDLE TAB                       -->
+  <!-- ===================================================================== -->
+  <button
+    onclick="toggleCalculatorDrawer()"
+    aria-label="Pull Out Shipping & Customs Duty Calculator"
+    class="fixed right-0 top-1/2 -translate-y-1/2 z-30 bg-gradient-to-b from-teal-700 via-emerald-700 to-cyan-800 hover:pr-3.5 text-white py-4 px-2.5 rounded-l-2xl shadow-2xl border-l border-y border-emerald-400/40 transition-all duration-200 flex flex-col items-center gap-2 group"
+  >
+    <i data-lucide="calculator" class="w-5 h-5 text-emerald-200 group-hover:scale-110 transition"></i>
+    <span class="vertical-tab-text text-[11px] font-extrabold uppercase tracking-widest text-white">Duty &amp; Rate Calc</span>
+  </button>
+
+  <!-- ===================================================================== -->
+  <!-- 3-LINE HAMBURGER MAIN SIDE NAVIGATION DRAWER                          -->
+  <!-- ===================================================================== -->
+  <div id="side-menu-backdrop" onclick="toggleSideMenu()" class="fixed inset-0 z-50 hidden bg-ocean-950/70 backdrop-blur-xs transition-opacity"></div>
+  <aside id="side-menu-drawer" class="fixed inset-y-0 left-0 z-50 w-80 sm:w-88 bg-gradient-to-b from-ocean-950 via-sky-950 to-teal-950 text-white shadow-2xl border-r border-teal-800/60 transform -translate-x-full transition-transform duration-300 ease-out flex flex-col">
+    <!-- Drawer Top Brand & Close -->
+    <div class="p-5 border-b border-cyan-900/60 flex items-center justify-between">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-emerald-500 to-cyan-600 flex items-center justify-center font-black text-base shadow">
+          DM
+        </div>
+        <div>
+          <p class="font-extrabold text-sm text-white">Devon Marsh</p>
+          <p class="text-[11px] font-mono text-emerald-400 font-bold">Suite Code: STM-8492</p>
+        </div>
+      </div>
+      <button onclick="toggleSideMenu()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-cyan-200">
+        <i data-lucide="x" class="w-5 h-5"></i>
+      </button>
+    </div>
+
+    <!-- Drawer Navigation Links (Each shifts to its own Blue/Green Page Theme) -->
+    <nav class="flex-1 overflow-y-auto p-4 space-y-1.5">
+      <p class="px-3 pt-1 pb-1.5 text-[10px] font-extrabold uppercase tracking-widest text-cyan-400/80">Navigation &amp; Operations</p>
+
+      <button data-side-nav="home" onclick="navigateTo('home'); toggleSideMenu()" class="side-nav-btn w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-semibold transition">
+        <span class="flex items-center gap-3"><i data-lucide="home" class="w-4 h-4 text-emerald-400"></i> Home &amp; Brand Deals</span>
+        <span class="text-[10px] px-2 py-0.5 rounded bg-sky-500/20 text-sky-300">Ocean</span>
+      </button>
+
+      <button data-side-nav="packages" onclick="navigateTo('packages'); toggleSideMenu()" class="side-nav-btn w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-semibold transition">
+        <span class="flex items-center gap-3"><i data-lucide="boxes" class="w-4 h-4 text-cyan-400"></i> Consolidation &amp; Delivery</span>
+        <span class="text-[10px] px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300">Cobalt</span>
+      </button>
+
+      <button onclick="toggleSideMenu(); toggleCalculatorDrawer()" class="w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-semibold text-cyan-100 hover:bg-white/10 transition">
+        <span class="flex items-center gap-3"><i data-lucide="calculator" class="w-4 h-4 text-emerald-400"></i> Shipping Calculator (Pull-Out)</span>
+        <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">Drawer</span>
+      </button>
+
+      <button data-side-nav="shopforyou" onclick="navigateTo('shopforyou'); toggleSideMenu()" class="side-nav-btn w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-semibold transition">
+        <span class="flex items-center gap-3"><i data-lucide="shopping-bag" class="w-4 h-4 text-teal-300"></i> Shop For You Concierge</span>
+        <span class="text-[10px] px-2 py-0.5 rounded bg-teal-500/20 text-teal-300">Sapphire</span>
+      </button>
+
+      <p class="px-3 pt-4 pb-1.5 text-[10px] font-extrabold uppercase tracking-widest text-cyan-400/80">Account &amp; Billing Tabs</p>
+
+      <button data-side-nav="payments" onclick="navigateTo('payments'); toggleSideMenu()" class="side-nav-btn w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-semibold transition">
+        <span class="flex items-center gap-3"><i data-lucide="credit-card" class="w-4 h-4 text-emerald-400"></i> Payment Options</span>
+        <span class="text-[10px] px-2 py-0.5 rounded bg-emerald-500/20 text-emerald-300">Teal</span>
+      </button>
+
+      <button data-side-nav="addresses" onclick="navigateTo('addresses'); toggleSideMenu()" class="side-nav-btn w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-semibold transition">
+        <span class="flex items-center gap-3"><i data-lucide="map-pin" class="w-4 h-4 text-cyan-400"></i> Shipping Address &amp; 3rd-Party</span>
+        <span class="text-[10px] px-2 py-0.5 rounded bg-blue-500/20 text-blue-300">Navy</span>
+      </button>
+
+      <button data-side-nav="preferences" onclick="navigateTo('preferences'); toggleSideMenu()" class="side-nav-btn w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-semibold transition">
+        <span class="flex items-center gap-3"><i data-lucide="sliders" class="w-4 h-4 text-teal-300"></i> Shipping Preferences</span>
+        <span class="text-[10px] px-2 py-0.5 rounded bg-teal-500/20 text-teal-300">Jade</span>
+      </button>
+
+      <button data-side-nav="profile" onclick="navigateTo('profile'); toggleSideMenu()" class="side-nav-btn w-full flex items-center justify-between px-3.5 py-3 rounded-xl text-sm font-semibold transition">
+        <span class="flex items-center gap-3"><i data-lucide="user-cog" class="w-4 h-4 text-sky-300"></i> Profile &amp; Verification</span>
+        <span class="text-[10px] px-2 py-0.5 rounded bg-indigo-500/20 text-indigo-300">Indigo</span>
+      </button>
+    </nav>
+
+    <!-- Drawer Bottom Support Quick Info -->
+    <div class="p-4 border-t border-cyan-900/60 bg-ocean-950/90 space-y-2 text-xs">
+      <div class="flex items-center justify-between text-cyan-200">
+        <span>Balance Due:</span>
+        <strong class="text-emerald-400 font-extrabold" id="drawer-balance-due">$68.50 USD</strong>
+      </div>
+      <button onclick="toggleSideMenu(); navigateTo('payments')" class="w-full bg-emerald-600 hover:bg-emerald-500 text-white font-bold py-2.5 rounded-xl transition">
+        Go to Payment Options
+      </button>
+    </div>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- SLIDE-OUT SHIPPING & JAMAICA CUSTOMS DUTY CALCULATOR DRAWER           -->
+  <!-- ===================================================================== -->
+  <div id="calc-drawer-backdrop" onclick="toggleCalculatorDrawer()" class="fixed inset-0 z-50 hidden bg-ocean-950/70 backdrop-blur-xs transition-opacity"></div>
+  <aside id="calc-drawer" class="fixed inset-y-0 right-0 z-50 w-full max-w-2xl bg-gradient-to-b from-slate-50 to-emerald-50/40 shadow-2xl border-l-4 border-emerald-600 transform translate-x-full transition-transform duration-300 ease-out flex flex-col">
+    <!-- Drawer Header -->
+    <div class="bg-gradient-to-r from-teal-900 via-emerald-900 to-cyan-950 text-white p-5 sm:p-6 flex items-center justify-between border-b border-emerald-700/50">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 flex items-center justify-center">
+          <i data-lucide="calculator" class="w-6 h-6"></i>
+        </div>
+        <div>
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-300">Pull-Out Rate &amp; Duty Engine</span>
+          <h2 class="text-lg sm:text-xl font-black">Shipping &amp; Jamaica Customs Calculator</h2>
+        </div>
+      </div>
+      <div class="flex items-center gap-3">
+        <div class="hidden sm:flex items-center gap-1.5 bg-black/25 px-3 py-1.5 rounded-xl border border-emerald-500/30 text-xs">
+          <span class="text-emerald-200">J$</span>
+          <input
+            type="number"
+            id="calc-fx-input"
+            value="158.50"
+            step="0.50"
+            min="100"
+            oninput="updateExchangeRate(this.value)"
+            class="w-16 font-extrabold text-white bg-transparent border-b border-emerald-400 focus:outline-none text-right"
+          />
+        </div>
+        <button onclick="toggleCalculatorDrawer()" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Drawer Body -->
+    <div class="flex-1 overflow-y-auto p-5 sm:p-6 space-y-6">
+      <!-- Origin Selector -->
+      <div>
+        <label class="block text-xs font-extrabold uppercase tracking-wider text-teal-900 mb-2">1. Origin Warehouse</label>
+        <div class="grid grid-cols-2 gap-3">
+          <button type="button" onclick="setCalcOrigin('US')" id="btn-origin-US" class="p-3.5 rounded-xl border-2 border-emerald-600 bg-emerald-50 text-left transition">
+            <div class="flex items-center justify-between">
+              <span class="font-extrabold text-ocean-950 text-sm">🇺🇸 US Miami Hub</span>
+              <span class="text-[11px] font-bold text-emerald-800 bg-emerald-200/70 px-2 py-0.5 rounded">From $3.75/lb</span>
+            </div>
+            <p class="text-xs text-slate-600 mt-0.5">Doral, FL • 2x Weekly Flights</p>
+          </button>
+          <button type="button" onclick="setCalcOrigin('UK')" id="btn-origin-UK" class="p-3.5 rounded-xl border-2 border-slate-200 bg-white hover:border-teal-300 text-left transition">
+            <div class="flex items-center justify-between">
+              <span class="font-extrabold text-ocean-950 text-sm">🇬🇧 UK London Hub</span>
+              <span class="text-[11px] font-bold text-sky-800 bg-sky-100 px-2 py-0.5 rounded">From $5.50/lb</span>
+            </div>
+            <p class="text-xs text-slate-600 mt-0.5">Heathrow Cargo • Weekly Air</p>
+          </button>
+        </div>
+      </div>
+
+      <!-- Shipping Method & Speed -->
+      <div>
+        <label class="block text-xs font-extrabold uppercase tracking-wider text-teal-900 mb-2">2. Shipping Method &amp; Specialized Cargo</label>
+        <div class="grid grid-cols-2 gap-2.5">
+          <label class="cursor-pointer">
+            <input type="radio" name="calc-method" value="standard" checked onchange="calculateLandingCost()" class="peer sr-only" />
+            <div class="p-3 rounded-xl border-2 border-slate-200 bg-white peer-checked:border-sky-700 peer-checked:bg-sky-50/70 transition">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-xs sm:text-sm text-ocean-950">Standard Air</span>
+                <i data-lucide="plane" class="w-4 h-4 text-sky-600"></i>
+              </div>
+              <p class="text-[11px] text-slate-500 mt-0.5">3–5 business days</p>
+            </div>
+          </label>
+
+          <label class="cursor-pointer">
+            <input type="radio" name="calc-method" value="express" onchange="calculateLandingCost()" class="peer sr-only" />
+            <div class="p-3 rounded-xl border-2 border-slate-200 bg-white peer-checked:border-emerald-600 peer-checked:bg-emerald-50/70 transition">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-xs sm:text-sm text-ocean-950">Express Priority</span>
+                <i data-lucide="zap" class="w-4 h-4 text-emerald-600"></i>
+              </div>
+              <p class="text-[11px] text-slate-500 mt-0.5">24–48 hrs next-flight</p>
+            </div>
+          </label>
+
+          <label class="cursor-pointer">
+            <input type="radio" name="calc-method" value="sea" onchange="calculateLandingCost()" class="peer sr-only" />
+            <div class="p-3 rounded-xl border-2 border-slate-200 bg-white peer-checked:border-cyan-700 peer-checked:bg-cyan-50/70 transition">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-xs sm:text-sm text-ocean-950">Sea / Barrel Cargo</span>
+                <i data-lucide="ship" class="w-4 h-4 text-cyan-700"></i>
+              </div>
+              <p class="text-[11px] text-slate-500 mt-0.5">10–14 days • Bulk savings</p>
+            </div>
+          </label>
+
+          <label class="cursor-pointer">
+            <input type="radio" name="calc-method" value="specialized" onchange="calculateLandingCost()" class="peer sr-only" />
+            <div class="p-3 rounded-xl border-2 border-slate-200 bg-white peer-checked:border-teal-700 peer-checked:bg-teal-50/70 transition">
+              <div class="flex items-center justify-between">
+                <span class="font-bold text-xs sm:text-sm text-ocean-950">Specialized Cargo</span>
+                <i data-lucide="shield-alert" class="w-4 h-4 text-teal-700"></i>
+              </div>
+              <p class="text-[11px] text-slate-500 mt-0.5">Batteries, Fragile, Oversized</p>
+            </div>
+          </label>
+        </div>
+      </div>
+
+      <!-- Category, Weight, Value, Local Delivery -->
+      <div class="grid sm:grid-cols-2 gap-3.5 bg-white p-4 rounded-2xl border border-slate-200 shadow-xs">
+        <div class="sm:col-span-2">
+          <label for="calc-category" class="block text-xs font-bold text-ocean-950 mb-1">3. Item Category (Jamaica CET Duty Tier)</label>
+          <select id="calc-category" onchange="calculateLandingCost()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm font-semibold text-ocean-950 bg-slate-50 focus:border-emerald-600 focus:outline-none">
+            <option value="clothing">Clothing, Shoes &amp; Fashion (20% Duty + 15% GCT)</option>
+            <option value="electronics">Laptops, Phones &amp; Electronics (5% Duty + 15% GCT)</option>
+            <option value="autoparts">Auto Parts &amp; Car Accessories (20% Duty + 15% GCT)</option>
+            <option value="cosmetics">Cosmetics, Skincare &amp; Hair (20% Duty + 15% GCT)</option>
+            <option value="household">Household, Tools &amp; General Goods (15% Duty + 15% GCT)</option>
+          </select>
+        </div>
+
+        <div>
+          <label for="calc-weight" class="block text-xs font-bold text-ocean-950 mb-1">Package Weight (lbs)</label>
+          <input type="number" id="calc-weight" value="5" min="0.5" max="2000" step="0.5" oninput="calculateLandingCost()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-extrabold text-ocean-950" />
+        </div>
+
+        <div>
+          <label for="calc-value" class="block text-xs font-bold text-ocean-950 mb-1">Item Invoice Value (USD)</label>
+          <input type="number" id="calc-value" value="135" min="1" step="1" oninput="calculateLandingCost()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-sm font-extrabold text-ocean-950" />
+        </div>
+
+        <div class="sm:col-span-2">
+          <label for="calc-local-delivery" class="block text-xs font-bold text-ocean-950 mb-1">4. Local Jamaica / Knutsford Delivery</label>
+          <select id="calc-local-delivery" onchange="calculateLandingCost()" class="w-full rounded-xl border border-slate-300 px-3 py-2 text-xs sm:text-sm font-semibold text-ocean-950 bg-slate-50">
+            <option value="0">Portland / St. Mary Branch Pickup — FREE (J$0)</option>
+            <option value="4.50">Local Doorstep Courier (Portland / St. Mary) — ~$4.50 (J$715)</option>
+            <option value="4.42">Knutsford Express Island-Wide (Up to 10 lbs) — ~$4.42 (J$700)</option>
+            <option value="7.57">Knutsford Express Island-Wide (10–20 lbs) — ~$7.57 (J$1,200)</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Result Breakdown Box -->
+      <div class="bg-gradient-to-br from-ocean-950 via-sky-950 to-teal-950 text-white rounded-2xl p-5 shadow-xl border border-teal-700/50 space-y-4">
+        <div class="flex items-center justify-between border-b border-cyan-800/60 pb-3">
+          <div>
+            <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-400">Estimated Landed Total</span>
+            <h3 class="text-base sm:text-lg font-extrabold" id="res-summary-title">US Standard Air • 5 lbs</h3>
+          </div>
+          <span id="res-deminimis-badge" class="text-[11px] font-bold px-2.5 py-1 rounded-lg bg-cyan-500/20 text-cyan-200 border border-cyan-400/30">
+            Over $100 De Minimis
+          </span>
+        </div>
+
+        <div class="grid sm:grid-cols-2 gap-4 text-xs">
+          <div class="space-y-1.5 bg-white/5 p-3 rounded-xl">
+            <p class="font-bold uppercase text-cyan-300 text-[10px]">Freight &amp; Handling</p>
+            <div class="flex justify-between"><span id="res-rate-label">Base Air (5 lbs @ $3.75)</span><strong id="res-base-freight">$18.75</strong></div>
+            <div class="flex justify-between"><span>Specialized Handling</span><strong id="res-special-fee">$0.00</strong></div>
+            <div class="flex justify-between"><span>Insurance &amp; Processing</span><strong id="res-insurance">$2.03</strong></div>
+            <div class="flex justify-between"><span>Local / Knutsford</span><strong id="res-local-fee">$0.00</strong></div>
+          </div>
+
+          <div class="space-y-1.5 bg-white/5 p-3 rounded-xl">
+            <div class="flex justify-between">
+              <p class="font-bold uppercase text-emerald-300 text-[10px]">Jamaica Customs (Est.)</p>
+              <span class="text-[10px] text-cyan-200" id="res-cif-label">CIF: $155.78</span>
+            </div>
+            <div class="flex justify-between"><span id="res-duty-label">Import Duty (20%)</span><strong id="res-duty">$31.16</strong></div>
+            <div class="flex justify-between"><span>GCT (15%)</span><strong id="res-gct">$28.04</strong></div>
+            <div class="flex justify-between"><span>Env. Levy &amp; SCF (0.8%)</span><strong id="res-caf">$1.25</strong></div>
+          </div>
+        </div>
+
+        <div class="bg-black/30 rounded-xl p-4 border border-emerald-500/30 flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div>
+            <span class="text-xs text-cyan-200 block">Total Freight + Estimated Customs</span>
+            <span class="text-2xl font-black text-emerald-400" id="res-total-usd">$81.23 USD</span>
+          </div>
+          <div class="sm:text-right">
+            <span class="text-xs text-cyan-200 block">Jamaican Dollars (JMD)</span>
+            <span class="text-xl font-black text-cyan-300" id="res-total-jmd">J$12,874.96</span>
+          </div>
+        </div>
+
+        <p class="text-[11px] text-cyan-200/80 leading-relaxed">
+          *Shipments with an FOB value of <strong>US$100 or less</strong> qualify for duty-free personal exemption under Jamaica Customs regulations.
+        </p>
+      </div>
+    </div>
+  </aside>
+
+  <!-- ===================================================================== -->
+  <!-- MAIN FULL-WIDTH CONTENT CONTAINER                                     -->
+  <!-- ===================================================================== -->
+  <main class="flex-1 w-full">
+
+    <!-- =================================================================== -->
+    <!-- PAGE 1: HOME (THEME: DEEP OCEAN BLUE & EMERALD TEAL)                -->
+    <!-- =================================================================== -->
+    <section id="page-home" class="page-view space-y-10 pb-14">
+
+      <!-- AUTO-ROTATING & SWITCH-OPERATED BRAND DEALS FRONT BANNER -->
+      <div class="w-full bg-gradient-to-r from-ocean-950 via-sky-950 to-teal-950 border-b border-teal-800/50 relative overflow-hidden">
+        <div class="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 py-8 lg:py-12">
+
+          <!-- Banner Carousel Wrapper -->
+          <div id="deals-carousel" class="relative rounded-3xl overflow-hidden border border-cyan-500/30 shadow-2xl bg-ocean-900">
+            <!-- Slide Container -->
+            <div id="banner-slide-content" class="p-6 sm:p-10 lg:p-12 min-h-[340px] lg:min-h-[380px] flex flex-col justify-between transition-all duration-500">
+              <!-- Populated dynamically by JS Carousel -->
+            </div>
+
+            <!-- Bottom Controls Bar: Manual Left/Right Switches, Auto-Play Toggle & Slide Dots -->
+            <div class="bg-ocean-950/85 backdrop-blur-md px-5 py-3.5 border-t border-white/10 flex flex-wrap items-center justify-between gap-4">
+              <!-- Slide Indicator Pills -->
+              <div class="flex items-center gap-2" id="banner-dots">
+                <!-- Populated by JS -->
+              </div>
+
+              <!-- Switch Controls -->
+              <div class="flex items-center gap-2">
+                <button
+                  onclick="toggleBannerAutoplay()"
+                  id="banner-autoplay-btn"
+                  class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-cyan-200 text-xs font-bold flex items-center gap-1.5 border border-white/10 transition"
+                >
+                  <i data-lucide="pause" class="w-3.5 h-3.5 text-emerald-400"></i>
+                  <span>Auto-Switch: ON</span>
+                </button>
+                <button
+                  onclick="prevBannerSlide()"
+                  aria-label="Previous Brand Deal"
+                  class="p-2 rounded-xl bg-white/10 hover:bg-emerald-600 text-white border border-white/15 transition"
+                >
+                  <i data-lucide="chevron-left" class="w-4 h-4"></i>
+                </button>
+                <button
+                  onclick="nextBannerSlide()"
+                  aria-label="Next Brand Deal"
+                  class="p-2 rounded-xl bg-white/10 hover:bg-emerald-600 text-white border border-white/15 transition"
+                >
+                  <i data-lucide="chevron-right" class="w-4 h-4"></i>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Wide-Spread Quick Action Strip Underneath Banner -->
+          <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 mt-6">
+            <button onclick="navigateTo('packages')" class="bg-white/10 hover:bg-white/15 backdrop-blur-md border border-cyan-500/25 rounded-2xl p-4 text-left text-white transition flex items-center gap-3.5 group">
+              <div class="w-11 h-11 rounded-xl bg-emerald-500/20 text-emerald-300 flex items-center justify-center shrink-0 group-hover:scale-105 transition">
+                <i data-lucide="boxes" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <p class="font-extrabold text-sm">Consolidate &amp; Dispatch</p>
+                <p class="text-xs text-cyan-200/80">Combine boxes &amp; choose delivery</p>
+              </div>
+            </button>
+
+            <button onclick="toggleCalculatorDrawer()" class="bg-white/10 hover:bg-white/15 backdrop-blur-md border border-cyan-500/25 rounded-2xl p-4 text-left text-white transition flex items-center gap-3.5 group">
+              <div class="w-11 h-11 rounded-xl bg-cyan-500/20 text-cyan-300 flex items-center justify-center shrink-0 group-hover:scale-105 transition">
+                <i data-lucide="calculator" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <p class="font-extrabold text-sm">Duty &amp; Rate Calculator</p>
+                <p class="text-xs text-cyan-200/80">US/UK air, sea &amp; JCA duty</p>
+              </div>
+            </button>
+
+            <button onclick="navigateTo('shopforyou')" class="bg-white/10 hover:bg-white/15 backdrop-blur-md border border-cyan-500/25 rounded-2xl p-4 text-left text-white transition flex items-center gap-3.5 group">
+              <div class="w-11 h-11 rounded-xl bg-teal-500/20 text-teal-300 flex items-center justify-center shrink-0 group-hover:scale-105 transition">
+                <i data-lucide="shopping-bag" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <p class="font-extrabold text-sm">Shop For You Service</p>
+                <p class="text-xs text-cyan-200/80">No US/UK card? We buy for you</p>
+              </div>
+            </button>
+
+            <button onclick="navigateTo('addresses')" class="bg-white/10 hover:bg-white/15 backdrop-blur-md border border-cyan-500/25 rounded-2xl p-4 text-left text-white transition flex items-center gap-3.5 group">
+              <div class="w-11 h-11 rounded-xl bg-sky-500/20 text-sky-300 flex items-center justify-center shrink-0 group-hover:scale-105 transition">
+                <i data-lucide="map-pin" class="w-6 h-6"></i>
+              </div>
+              <div>
+                <p class="font-extrabold text-sm">My US &amp; UK Addresses</p>
+                <p class="text-xs text-cyan-200/80">Suite Code: STM-8492</p>
+              </div>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Wide-Spread Rate Tiers & Core Capabilities Grid -->
+      <div class="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 space-y-10">
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-700">Transparent International &amp; Local Logistics</span>
+            <h2 class="text-2xl sm:text-3xl font-black text-ocean-950 mt-1">US &amp; UK Shipping Tiers to Jamaica</h2>
+          </div>
+          <button onclick="toggleCalculatorDrawer()" class="inline-flex items-center gap-2 bg-ocean-900 hover:bg-ocean-800 text-white text-xs sm:text-sm font-bold px-5 py-2.5 rounded-xl shadow transition">
+            <i data-lucide="calculator" class="w-4 h-4 text-emerald-400"></i>
+            Open Pull-Out Duty Calculator
+          </button>
+        </div>
+
+        <div class="grid sm:grid-cols-2 xl:grid-cols-4 gap-6">
+          <div class="bg-white rounded-2xl p-6 border border-sky-200/80 shadow-sm hover:shadow-md transition">
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-lg bg-sky-100 text-sky-900 text-xs font-extrabold">🇺🇸 US Standard Air</span>
+              <span class="text-2xl font-black text-ocean-900">$3.75<span class="text-xs font-normal text-slate-500">/lb</span></span>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed">Twice-weekly flights from our Miami, FL hub to Kingston with rapid transfer to St. Mary &amp; Portland.</p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-6 border border-emerald-200/80 shadow-sm hover:shadow-md transition">
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-lg bg-emerald-100 text-emerald-900 text-xs font-extrabold">⚡ Express Priority</span>
+              <span class="text-2xl font-black text-emerald-700">$6.50<span class="text-xs font-normal text-slate-500">/lb</span></span>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed">24–48 hour next-flight-out priority air service for urgent electronics, documents, and time-sensitive cargo.</p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-6 border border-cyan-200/80 shadow-sm hover:shadow-md transition">
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-lg bg-cyan-100 text-cyan-900 text-xs font-extrabold">🇬🇧 UK London Air</span>
+              <span class="text-2xl font-black text-cyan-800">$5.50<span class="text-xs font-normal text-slate-500">/lb</span></span>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed">Dedicated Heathrow cargo consolidation for ASOS, Zara UK, Sports Direct, and British retailers.</p>
+          </div>
+
+          <div class="bg-white rounded-2xl p-6 border border-teal-200/80 shadow-sm hover:shadow-md transition">
+            <div class="flex items-center justify-between mb-4">
+              <span class="px-3 py-1 rounded-lg bg-teal-100 text-teal-900 text-xs font-extrabold">🚢 Sea &amp; Specialized</span>
+              <span class="text-2xl font-black text-teal-800">$1.65<span class="text-xs font-normal text-slate-500">/lb</span></span>
+            </div>
+            <p class="text-sm text-slate-600 leading-relaxed">Ocean barrel &amp; pallet shipping plus certified handling for lithium batteries, auto parts, and fragile TVs.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 2: PACKAGES, CONSOLIDATION & DELIVERY OPTIONS                  -->
+    <!-- (THEME: ROYAL COBALT BLUE & SEAFOAM GREEN)                          -->
+    <!-- =================================================================== -->
+    <section id="page-packages" class="page-view hidden py-8">
+      <div class="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 space-y-8">
+
+        <!-- Page Header Banner -->
+        <div class="bg-gradient-to-r from-blue-900 via-cyan-900 to-emerald-900 text-white rounded-3xl p-6 sm:p-8 shadow-lg flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-cyan-300">Unified Dispatch Command Center</span>
+            <h1 class="text-2xl sm:text-3xl font-black mt-1">Package Consolidation, International Transit &amp; Local Delivery</h1>
+            <p class="text-cyan-100/85 text-sm mt-1">Manage your US/UK arrivals, group boxes to save on freight, select air/sea transit, and configure Portland, St. Mary, or Knutsford Express delivery.</p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <button onclick="openTrackingModal('ECE-88412')" class="bg-white/15 hover:bg-white/25 border border-white/20 text-white text-xs sm:text-sm font-bold px-4 py-2.5 rounded-xl transition flex items-center gap-2">
+              <i data-lucide="radar" class="w-4 h-4 text-emerald-300"></i>
+              Live WhatsApp Tracking
+            </button>
+            <button onclick="navigateTo('payments')" class="bg-emerald-500 hover:bg-emerald-400 text-ocean-950 text-xs sm:text-sm font-black px-5 py-2.5 rounded-xl shadow transition">
+              Pay Balance ($68.50)
+            </button>
+          </div>
+        </div>
+
+        <!-- GROUPED WORKFLOW: CONSOLIDATION + INTERNATIONAL SHIPPING + LOCAL DELIVERY -->
+        <div class="grid xl:grid-cols-12 gap-8 items-start">
+
+          <!-- LEFT 7 COLUMNS: STEP 1 - WAREHOUSE PACKAGES & CONSOLIDATION -->
+          <div class="xl:col-span-7 bg-white rounded-3xl border border-cyan-200 shadow-sm overflow-hidden">
+            <div class="p-6 bg-gradient-to-r from-blue-50 to-cyan-50/60 border-b border-cyan-200/80 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-blue-800">Step 1 of 3 • Warehouse Inventory</span>
+                <h2 class="text-lg sm:text-xl font-black text-ocean-950 flex items-center gap-2 mt-0.5">
+                  <i data-lucide="boxes" class="w-5 h-5 text-emerald-600"></i>
+                  My Packages &amp; Smart Consolidation
+                </h2>
+              </div>
+
+              <div class="flex flex-wrap items-center gap-2.5">
+                <div id="consolidation-preview-pill" class="hidden bg-emerald-100 border border-emerald-300 text-emerald-900 px-3 py-1.5 rounded-xl text-xs font-bold">
+                  <span id="sel-count">0</span> selected (<span id="sel-weight">0</span> lbs) • Save <span id="sel-savings">$0.00</span>
+                </div>
+                <button
+                  id="btn-consolidate"
+                  onclick="consolidateSelectedPackages()"
+                  disabled
+                  class="bg-blue-900 disabled:bg-slate-200 disabled:text-slate-400 hover:bg-blue-800 text-white text-xs font-extrabold px-4 py-2.5 rounded-xl transition flex items-center gap-2 shadow-xs"
+                >
+                  <i data-lucide="package-plus" class="w-4 h-4"></i>
+                  Consolidate Selected
+                </button>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto">
+              <table class="w-full text-left border-collapse">
+                <thead>
+                  <tr class="bg-slate-50 border-b border-slate-200 text-[11px] font-extrabold uppercase tracking-wider text-slate-500">
+                    <th class="py-3.5 px-4 w-10">Group</th>
+                    <th class="py-3.5 px-4">Tracking ID</th>
+                    <th class="py-3.5 px-4">Merchant &amp; Contents</th>
+                    <th class="py-3.5 px-4">Origin</th>
+                    <th class="py-3.5 px-4">Weight</th>
+                    <th class="py-3.5 px-4">Status</th>
+                    <th class="py-3.5 px-4 text-right">Track</th>
+                  </tr>
+                </thead>
+                <tbody id="packages-table-body" class="divide-y divide-slate-100 text-sm">
+                  <!-- Populated via JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+
+          <!-- RIGHT 5 COLUMNS: STEP 2 (INT'L SHIPPING METHOD) & STEP 3 (LOCAL / KNUTSFORD DELIVERY) GROUPED -->
+          <div class="xl:col-span-5 bg-white rounded-3xl border border-emerald-200 shadow-sm p-6 space-y-6">
+            <!-- Step 2: International Shipping Method -->
+            <div class="space-y-3">
+              <div>
+                <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-700">Step 2 of 3 • International Transit</span>
+                <h3 class="text-lg font-black text-ocean-950 flex items-center gap-2 mt-0.5">
+                  <i data-lucide="plane" class="w-5 h-5 text-blue-700"></i>
+                  International Shipping &amp; Cargo Method
+                </h3>
+              </div>
+
+              <div class="grid grid-cols-2 gap-2.5">
+                <button type="button" onclick="setIntlShippingChoice('Standard Air ($3.75/lb)')" id="intl-opt-standard" class="intl-opt-btn p-3 rounded-xl border-2 border-blue-700 bg-blue-50/60 text-left transition">
+                  <span class="font-extrabold text-xs text-ocean-950 block">Standard Air Freight</span>
+                  <span class="text-[11px] text-slate-600">3–5 Days • $3.75/lb</span>
+                </button>
+                <button type="button" onclick="setIntlShippingChoice('Express Priority Air ($6.50/lb)')" id="intl-opt-express" class="intl-opt-btn p-3 rounded-xl border-2 border-slate-200 hover:border-emerald-400 text-left transition">
+                  <span class="font-extrabold text-xs text-ocean-950 block">⚡ Express Priority Air</span>
+                  <span class="text-[11px] text-slate-600">24–48 Hrs • $6.50/lb</span>
+                </button>
+                <button type="button" onclick="setIntlShippingChoice('Ocean / Barrel Freight ($1.65/lb)')" id="intl-opt-sea" class="intl-opt-btn p-3 rounded-xl border-2 border-slate-200 hover:border-emerald-400 text-left transition">
+                  <span class="font-extrabold text-xs text-ocean-950 block">🚢 Sea Freight / Barrel</span>
+                  <span class="text-[11px] text-slate-600">10–14 Days • $1.65/lb</span>
+                </button>
+                <button type="button" onclick="setIntlShippingChoice('Specialized Cargo Handling')" id="intl-opt-special" class="intl-opt-btn p-3 rounded-xl border-2 border-slate-200 hover:border-emerald-400 text-left transition">
+                  <span class="font-extrabold text-xs text-ocean-950 block">🛡️ Specialized Cargo</span>
+                  <span class="text-[11px] text-slate-600">Batteries / Fragile / Heavy</span>
+                </button>
+              </div>
+            </div>
+
+            <hr class="border-slate-100" />
+
+            <!-- Step 3: Local Jamaica Delivery & Knutsford Express -->
+            <div class="space-y-3">
+              <div class="flex items-center justify-between">
+                <div>
+                  <span class="text-[11px] font-extrabold uppercase tracking-wider text-teal-700">Step 3 of 3 • Last-Mile Jamaica Fulfillment</span>
+                  <h3 class="text-lg font-black text-ocean-950 flex items-center gap-2 mt-0.5">
+                    <i data-lucide="truck" class="w-5 h-5 text-emerald-600"></i>
+                    Local Delivery &amp; Knutsford Express
+                  </h3>
+                </div>
+                <span id="routing-fee-badge" class="text-xs font-extrabold bg-emerald-100 text-emerald-900 px-3 py-1 rounded-lg">Fee: Free</span>
+              </div>
+
+              <div class="grid grid-cols-3 gap-2">
+                <button type="button" onclick="setDeliveryMode('branch')" id="del-mode-branch" class="del-mode-btn p-3 rounded-xl border-2 border-emerald-600 bg-emerald-50/70 text-left transition">
+                  <span class="text-[11px] font-extrabold uppercase text-emerald-800 block">Branch Pickup</span>
+                  <span class="font-black text-ocean-950 text-xs mt-0.5 block">Free (J$0)</span>
+                </button>
+                <button type="button" onclick="setDeliveryMode('local')" id="del-mode-local" class="del-mode-btn p-3 rounded-xl border-2 border-slate-200 text-left transition">
+                  <span class="text-[11px] font-extrabold uppercase text-blue-800 block">Local Courier</span>
+                  <span class="font-black text-ocean-950 text-xs mt-0.5 block">From J$650</span>
+                </button>
+                <button type="button" onclick="setDeliveryMode('knutsford')" id="del-mode-knutsford" class="del-mode-btn p-3 rounded-xl border-2 border-slate-200 text-left transition">
+                  <span class="text-[11px] font-extrabold uppercase text-teal-800 block">Knutsford Exp.</span>
+                  <span class="font-black text-ocean-950 text-xs mt-0.5 block">From J$700</span>
+                </button>
+              </div>
+
+              <div id="routing-details-box" class="bg-slate-50 rounded-xl p-3.5 border border-slate-200 space-y-2.5">
+                <!-- Populated dynamically -->
+              </div>
+
+              <div class="bg-blue-950 text-white rounded-xl p-3.5 text-xs space-y-1">
+                <div class="flex justify-between">
+                  <span class="text-cyan-300">Intl. Method:</span>
+                  <strong id="grouped-intl-summary">Standard Air ($3.75/lb)</strong>
+                </div>
+                <div class="flex justify-between">
+                  <span class="text-cyan-300">JA Delivery:</span>
+                  <strong id="routing-summary-text" class="text-emerald-300">Annotto Bay Main Hub (St. Mary)</strong>
+                </div>
+              </div>
+
+              <button onclick="saveGroupedDispatchPlan()" class="w-full bg-gradient-to-r from-blue-800 to-emerald-700 hover:from-blue-700 hover:to-emerald-600 text-white font-extrabold py-3 rounded-xl shadow-md transition">
+                Save Consolidation &amp; Delivery Plan
+              </button>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 3: SHOP FOR YOU (THEME: SAPPHIRE BLUE & MINT GREEN)            -->
+    <!-- =================================================================== -->
+    <section id="page-shopforyou" class="page-view hidden py-8">
+      <div class="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 space-y-8">
+        <div class="bg-gradient-to-r from-sky-900 via-blue-900 to-emerald-800 text-white rounded-3xl p-6 sm:p-8 shadow-lg">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-300">Assisted US &amp; UK Purchasing</span>
+          <h1 class="text-2xl sm:text-3xl font-black mt-1">Shop For You Concierge</h1>
+          <p class="text-sky-100 text-sm mt-1 max-w-3xl">Paste any product link from Amazon, Victoria's Secret, SHEIN, The Children's Place, or UK stores. We buy it with our corporate US/UK cards and you pay locally in JMD or USD.</p>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8">
+          <div class="lg:col-span-5">
+            <form onsubmit="submitShopForYou(event)" class="bg-white rounded-3xl border border-sky-200 p-6 shadow-sm space-y-4">
+              <h2 class="text-lg font-black text-ocean-950 border-b border-slate-100 pb-3">Submit Item Link for Instant Quote</h2>
+
+              <div>
+                <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Store / Product URL</label>
+                <input type="url" id="sfy-url" required placeholder="https://www.amazon.com/dp/..." class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-emerald-600 focus:outline-none" />
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Item Title</label>
+                <input type="text" id="sfy-name" required placeholder="e.g. Victoria's Secret Bombshell Gift Set" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm focus:border-emerald-600 focus:outline-none" />
+              </div>
+
+              <div class="grid grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Quantity</label>
+                  <input type="number" id="sfy-qty" value="1" min="1" oninput="updateSfyEstimate()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-bold" />
+                </div>
+                <div>
+                  <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Unit Price (USD)</label>
+                  <input type="number" id="sfy-price" value="65.00" min="1" step="0.01" oninput="updateSfyEstimate()" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-bold" />
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-bold uppercase text-slate-600 mb-1">Size, Color &amp; Promo Code Notes</label>
+                <textarea id="sfy-notes" rows="2" placeholder="e.g. Size Medium, Color: Emerald, Apply Black Friday code" class="w-full rounded-xl border border-slate-300 px-3.5 py-2 text-sm"></textarea>
+              </div>
+
+              <div class="bg-sky-50/80 rounded-2xl p-4 border border-sky-200 space-y-1.5 text-xs">
+                <div class="flex justify-between"><span>Item Subtotal:</span><strong id="sfy-est-sub">$65.00</strong></div>
+                <div class="flex justify-between"><span>Est. US/UK Tax (7%):</span><strong id="sfy-est-tax">$4.55</strong></div>
+                <div class="flex justify-between"><span>Concierge Fee (10%, min $5):</span><strong id="sfy-est-fee" class="text-emerald-700">$6.50</strong></div>
+                <div class="flex justify-between text-sm font-black text-ocean-950 border-t border-sky-200 pt-2">
+                  <span>Estimated Total:</span>
+                  <span id="sfy-est-total" class="text-emerald-700">$76.05 (J$12,054)</span>
+                </div>
+              </div>
+
+              <button type="submit" class="w-full bg-gradient-to-r from-sky-800 to-emerald-600 hover:from-sky-700 hover:to-emerald-500 text-white font-extrabold py-3 rounded-xl shadow transition">
+                Request Assisted Purchase
+              </button>
+            </form>
+          </div>
+
+          <div class="lg:col-span-7 space-y-4">
+            <h2 class="text-lg font-black text-ocean-950">Active Shop For You Orders</h2>
+            <div id="sfy-requests-list" class="space-y-4"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 4: PAYMENT OPTIONS TAB (THEME: DEEP TEAL & AQUA EMERALD)       -->
+    <!-- =================================================================== -->
+    <section id="page-payments" class="page-view hidden py-8">
+      <div class="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 space-y-8">
+        <div class="bg-gradient-to-r from-teal-950 via-teal-800 to-emerald-800 text-white rounded-3xl p-6 sm:p-8 shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <div>
+            <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-300">Billing &amp; Local Settlement</span>
+            <h1 class="text-2xl sm:text-3xl font-black mt-1">Payment Options &amp; Invoice Settlement</h1>
+            <p class="text-teal-100 text-sm mt-1">Pay online via WiPay Visa/Mastercard, upload NCB/Scotiabank transfer receipts, or select Cash/POS at our Portland &amp; St. Mary branches.</p>
+          </div>
+          <div class="bg-black/25 border border-emerald-400/30 rounded-2xl px-5 py-3 text-right">
+            <span class="text-xs text-teal-200 block">Current Balance Due</span>
+            <span class="text-2xl font-black text-emerald-300" id="pay-page-balance">$68.50 USD</span>
+            <span class="text-xs text-teal-200 block" id="pay-page-balance-jmd">J$10,857.25 JMD</span>
+          </div>
+        </div>
+
+        <div class="grid lg:grid-cols-12 gap-8">
+          <!-- Payment Method Selection & Checkout -->
+          <div class="lg:col-span-7 bg-white rounded-3xl border border-teal-200 p-6 sm:p-8 shadow-sm space-y-6">
+            <h2 class="text-lg font-black text-ocean-950">Choose Payment Method</h2>
+
+            <div class="grid sm:grid-cols-3 gap-3">
+              <button type="button" onclick="selectDedicatedPayMethod('wipay')" id="dpay-wipay" class="dpay-btn p-4 rounded-2xl border-2 border-teal-600 bg-teal-50/70 text-left transition">
+                <span class="text-lg block mb-1">💳</span>
+                <span class="font-extrabold text-sm text-ocean-950 block">WiPay / Card</span>
+                <span class="text-xs text-slate-500">Visa, Mastercard, Keycard</span>
+              </button>
+              <button type="button" onclick="selectDedicatedPayMethod('bank')" id="dpay-bank" class="dpay-btn p-4 rounded-2xl border-2 border-slate-200 text-left transition">
+                <span class="text-lg block mb-1">🏦</span>
+                <span class="font-extrabold text-sm text-ocean-950 block">NCB / Scotiabank</span>
+                <span class="text-xs text-slate-500">Online JMD Transfer</span>
+              </button>
+              <button type="button" onclick="selectDedicatedPayMethod('branch')" id="dpay-branch" class="dpay-btn p-4 rounded-2xl border-2 border-slate-200 text-left transition">
+                <span class="text-lg block mb-1">💵</span>
+                <span class="font-extrabold text-sm text-ocean-950 block">Pay on Pickup</span>
+                <span class="text-xs text-slate-500">Cash or POS at Hub</span>
+              </button>
+            </div>
+
+            <div id="dedicated-pay-form-area" class="bg-slate-50 rounded-2xl p-5 border border-slate-200 space-y-4">
+              <!-- Populated by JS -->
+            </div>
+
+            <button onclick="processDedicatedPayment()" class="w-full bg-gradient-to-r from-teal-700 to-emerald-600 hover:from-teal-600 hover:to-emerald-500 text-white font-extrabold py-3.5 rounded-xl shadow-md transition">
+              Confirm &amp; Process Payment
+            </button>
+          </div>
+
+          <!-- Saved Cards & Recent Invoices -->
+          <div class="lg:col-span-5 space-y-6">
+            <div class="bg-white rounded-3xl border border-teal-200 p-6 shadow-sm space-y-4">
+              <h3 class="text-base font-black text-ocean-950">Saved Payment Methods</h3>
+              <div class="p-4 rounded-2xl bg-gradient-to-r from-ocean-900 to-teal-900 text-white flex items-center justify-between">
+                <div>
+                  <span class="text-[10px] uppercase tracking-wider text-emerald-300 font-bold">Primary WiPay Card</span>
+                  <p class="font-mono font-bold text-sm mt-0.5">•••• •••• •••• 8841</p>
+                  <p class="text-xs text-cyan-200">NCB Visa Debit • Exp 08/28</p>
+                </div>
+                <span class="bg-emerald-500/20 text-emerald-300 border border-emerald-400/30 text-xs font-bold px-2.5 py-1 rounded-lg">Default</span>
+              </div>
+            </div>
+
+            <div class="bg-white rounded-3xl border border-teal-200 p-6 shadow-sm space-y-3">
+              <h3 class="text-base font-black text-ocean-950">Recent Billing History</h3>
+              <div class="divide-y divide-slate-100 text-xs">
+                <div class="py-2.5 flex justify-between items-center">
+                  <div>
+                    <p class="font-bold text-ocean-950">INV-2026-812 (ECE-88412)</p>
+                    <p class="text-slate-500">Air Freight + Customs Clearance</p>
+                  </div>
+                  <span class="font-extrabold text-amber-600">$68.50 Due</span>
+                </div>
+                <div class="py-2.5 flex justify-between items-center">
+                  <div>
+                    <p class="font-bold text-ocean-950">INV-2026-790 (ECE-87901)</p>
+                    <p class="text-slate-500">Paid via NCB Transfer</p>
+                  </div>
+                  <span class="font-extrabold text-emerald-600">$42.00 Paid</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 5: SHIPPING ADDRESS & 3RD PARTY AUTH (THEME: NAVY & TROPICAL)  -->
+    <!-- =================================================================== -->
+    <section id="page-addresses" class="page-view hidden py-8">
+      <div class="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 space-y-8">
+        <div class="bg-gradient-to-r from-ocean-950 via-blue-950 to-emerald-900 text-white rounded-3xl p-6 sm:p-8 shadow-lg">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-300">Personal Virtual Mailboxes</span>
+          <h1 class="text-2xl sm:text-3xl font-black mt-1">US &amp; UK Shipping Addresses + Third-Party Pickup Authorization</h1>
+          <p class="text-cyan-100 text-sm mt-1">Always include your unique suite code <strong class="text-emerald-300 font-mono">STM-8492</strong> on every online order so our warehouse scans your packages immediately.</p>
+        </div>
+
+        <div class="grid lg:grid-cols-2 gap-8">
+          <!-- US Miami Address -->
+          <div class="bg-white rounded-3xl border border-blue-200 p-6 shadow-sm space-y-3">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+              <h2 class="font-black text-ocean-950 text-lg">🇺🇸 US Miami Warehouse (Air &amp; Sea)</h2>
+              <span class="bg-emerald-100 text-emerald-800 text-xs font-extrabold px-2.5 py-1 rounded-lg">Suite STM-8492</span>
+            </div>
+            <div class="space-y-2 text-sm">
+              <div class="flex justify-between items-center bg-slate-50 p-3 rounded-xl">
+                <div><span class="text-[10px] font-bold uppercase text-slate-400 block">Name</span><strong>Devon Marsh (STM-8492)</strong></div>
+                <button onclick="copyField('Devon Marsh (STM-8492)', 'US Name')" class="text-xs font-bold text-emerald-700 hover:underline">Copy</button>
+              </div>
+              <div class="flex justify-between items-center bg-slate-50 p-3 rounded-xl">
+                <div><span class="text-[10px] font-bold uppercase text-slate-400 block">Address Line 1</span><strong>7840 NW 67th Street</strong></div>
+                <button onclick="copyField('7840 NW 67th Street', 'US Street')" class="text-xs font-bold text-emerald-700 hover:underline">Copy</button>
+              </div>
+              <div class="flex justify-between items-center bg-emerald-50 p-3 rounded-xl border border-emerald-200">
+                <div><span class="text-[10px] font-bold uppercase text-emerald-800 block">Address Line 2 (Unique Code)</span><strong class="font-mono text-ocean-950">Suite STM-8492</strong></div>
+                <button onclick="copyField('Suite STM-8492', 'Suite Code')" class="text-xs font-bold text-emerald-800 hover:underline">Copy</button>
+              </div>
+              <div class="flex justify-between items-center bg-slate-50 p-3 rounded-xl">
+                <div><span class="text-[10px] font-bold uppercase text-slate-400 block">City / State / ZIP</span><strong>Miami, FL 33166 • (305) 555-0148</strong></div>
+                <button onclick="copyField('Miami, FL 33166', 'US City/ZIP')" class="text-xs font-bold text-emerald-700 hover:underline">Copy</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- UK London Address -->
+          <div class="bg-white rounded-3xl border border-blue-200 p-6 shadow-sm space-y-3">
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+              <h2 class="font-black text-ocean-950 text-lg">🇬🇧 UK London Warehouse (Heathrow Hub)</h2>
+              <span class="bg-sky-100 text-sky-900 text-xs font-extrabold px-2.5 py-1 rounded-lg">Ref: STM-8492</span>
+            </div>
+            <div class="space-y-2 text-sm">
+              <div class="flex justify-between items-center bg-slate-50 p-3 rounded-xl">
+                <div><span class="text-[10px] font-bold uppercase text-slate-400 block">Recipient</span><strong>Devon Marsh - STM-8492</strong></div>
+                <button onclick="copyField('Devon Marsh - STM-8492', 'UK Name')" class="text-xs font-bold text-emerald-700 hover:underline">Copy</button>
+              </div>
+              <div class="flex justify-between items-center bg-slate-50 p-3 rounded-xl">
+                <div><span class="text-[10px] font-bold uppercase text-slate-400 block">Address Line 1</span><strong>Unit 14, Skyway Cargo Park, Bath Road</strong></div>
+                <button onclick="copyField('Unit 14, Skyway Cargo Park, Bath Road', 'UK Street')" class="text-xs font-bold text-emerald-700 hover:underline">Copy</button>
+              </div>
+              <div class="flex justify-between items-center bg-sky-50 p-3 rounded-xl border border-sky-200">
+                <div><span class="text-[10px] font-bold uppercase text-sky-800 block">Reference Code</span><strong class="font-mono text-ocean-950">Ref: STM-8492</strong></div>
+                <button onclick="copyField('Ref: STM-8492', 'UK Ref')" class="text-xs font-bold text-sky-800 hover:underline">Copy</button>
+              </div>
+              <div class="flex justify-between items-center bg-slate-50 p-3 rounded-xl">
+                <div><span class="text-[10px] font-bold uppercase text-slate-400 block">Town &amp; Postcode</span><strong>Hayes, Middlesex UB3 5AP, United Kingdom</strong></div>
+                <button onclick="copyField('Hayes, Middlesex UB3 5AP, United Kingdom', 'UK Postcode')" class="text-xs font-bold text-emerald-700 hover:underline">Copy</button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Third-Party Authorization Section -->
+        <div class="bg-white rounded-3xl border border-blue-200 p-6 shadow-sm space-y-5">
+          <div>
+            <h2 class="text-lg font-black text-ocean-950">Third-Party Pickup Authorization</h2>
+            <p class="text-xs text-slate-500">Authorize trusted family members, friends, or local couriers to collect your cleared packages with valid ID.</p>
+          </div>
+          <div class="grid lg:grid-cols-2 gap-6">
+            <div id="authorized-persons-list" class="space-y-2.5"></div>
+            <form onsubmit="addAuthorizedPerson(event)" class="bg-slate-50 p-4 rounded-2xl border border-slate-200 space-y-3">
+              <p class="text-xs font-extrabold uppercase text-ocean-950">+ Add Authorized Representative</p>
+              <div class="grid sm:grid-cols-2 gap-2.5">
+                <input type="text" id="auth-name" required placeholder="Full Legal Name" class="rounded-xl border border-slate-300 px-3 py-2 text-xs bg-white" />
+                <input type="tel" id="auth-phone" required placeholder="Phone (876-555-0122)" class="rounded-xl border border-slate-300 px-3 py-2 text-xs bg-white" />
+                <select id="auth-id-type" class="rounded-xl border border-slate-300 px-3 py-2 text-xs bg-white">
+                  <option value="Driver's License">Driver's License</option>
+                  <option value="Jamaican Passport">Jamaican Passport</option>
+                  <option value="National / Voter's ID">National / Voter's ID</option>
+                </select>
+                <input type="text" id="auth-id-num" required placeholder="ID Number" class="rounded-xl border border-slate-300 px-3 py-2 text-xs bg-white" />
+              </div>
+              <button type="submit" class="bg-ocean-900 hover:bg-ocean-800 text-white text-xs font-extrabold px-5 py-2.5 rounded-xl transition">
+                Save Authorized Person
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 6: SHIPPING PREFERENCES (THEME: JADE GREEN & CYAN BLUE)        -->
+    <!-- =================================================================== -->
+    <section id="page-preferences" class="page-view hidden py-8">
+      <div class="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 space-y-8">
+        <div class="bg-gradient-to-r from-teal-900 via-cyan-800 to-emerald-800 text-white rounded-3xl p-6 sm:p-8 shadow-lg">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-cyan-200">Automation &amp; Alert Settings</span>
+          <h1 class="text-2xl sm:text-3xl font-black mt-1">Shipping &amp; Notification Preferences</h1>
+          <p class="text-cyan-100 text-sm mt-1">Customize how your US/UK packages are consolidated, shipped, and how you receive live WhatsApp &amp; SMS alerts.</p>
+        </div>
+
+        <div class="grid md:grid-cols-2 gap-8">
+          <div class="bg-white rounded-3xl border border-teal-200 p-6 shadow-sm space-y-5">
+            <h2 class="text-lg font-black text-ocean-950">Default Freight &amp; Consolidation Rules</h2>
+            <div class="space-y-4 text-sm">
+              <div class="flex items-center justify-between p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+                <div>
+                  <p class="font-bold text-ocean-950">Auto-Hold for Consolidation (48 Hours)</p>
+                  <p class="text-xs text-slate-500">Wait 48h when multiple orders are expected at Miami hub</p>
+                </div>
+                <input type="checkbox" checked class="w-5 h-5 accent-emerald-600 rounded" />
+              </div>
+              <div class="flex items-center justify-between p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+                <div>
+                  <p class="font-bold text-ocean-950">Remove Excess Retailer Packaging</p>
+                  <p class="text-xs text-slate-500">Repack shoes &amp; apparel into poly mailers to reduce weight</p>
+                </div>
+                <input type="checkbox" checked class="w-5 h-5 accent-emerald-600 rounded" />
+              </div>
+              <div>
+                <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Default International Speed</label>
+                <select class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold">
+                  <option>US/UK Standard Air Freight</option>
+                  <option>Express Priority Air (24–48 Hours)</option>
+                  <option>Sea Freight / Barrel Consolidation</option>
+                </select>
+              </div>
+            </div>
+          </div>
+
+          <div class="bg-white rounded-3xl border border-teal-200 p-6 shadow-sm space-y-5">
+            <h2 class="text-lg font-black text-ocean-950">Live SMS &amp; WhatsApp Tracking Alerts</h2>
+            <div class="space-y-4 text-sm">
+              <div class="flex items-center justify-between p-3.5 rounded-2xl bg-emerald-50/70 border border-emerald-200">
+                <div>
+                  <p class="font-bold text-ocean-950">WhatsApp Milestone Notifications</p>
+                  <p class="text-xs text-slate-600">Warehouse scan-in, flight departure, customs clearance &amp; pickup</p>
+                </div>
+                <input type="checkbox" checked onchange="toggleWhatsAppAlerts(this.checked)" class="w-5 h-5 accent-emerald-600 rounded" />
+              </div>
+              <div class="flex items-center justify-between p-3.5 rounded-2xl bg-slate-50 border border-slate-200">
+                <div>
+                  <p class="font-bold text-ocean-950">SMS Text Backup Alerts</p>
+                  <p class="text-xs text-slate-500">Send Digicel / Flow SMS when package reaches Portland/St. Mary</p>
+                </div>
+                <input type="checkbox" checked class="w-5 h-5 accent-emerald-600 rounded" />
+              </div>
+              <button onclick="showToast('Shipping & notification preferences saved!')" class="w-full bg-teal-800 hover:bg-teal-700 text-white font-extrabold py-3 rounded-xl transition">
+                Save Preferences
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- PAGE 7: PROFILE (THEME: INDIGO BLUE & SEA GREEN)                    -->
+    <!-- =================================================================== -->
+    <section id="page-profile" class="page-view hidden py-8">
+      <div class="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 space-y-8">
+        <div class="bg-gradient-to-r from-indigo-950 via-blue-900 to-teal-900 text-white rounded-3xl p-6 sm:p-8 shadow-lg">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-emerald-300">Account Identity &amp; Customs TRN</span>
+          <h1 class="text-2xl sm:text-3xl font-black mt-1">Customer Profile &amp; Verification</h1>
+          <p class="text-indigo-100 text-sm mt-1">Manage your personal details, Jamaica Tax Registration Number (TRN) for customs clearance, and WhatsApp contact.</p>
+        </div>
+
+        <form onsubmit="saveProfileForm(event)" class="bg-white rounded-3xl border border-indigo-200 p-6 sm:p-8 shadow-sm max-w-4xl space-y-5">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Full Legal Name</label>
+              <input type="text" value="Devon Marsh" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Unique Suite Code (Read-Only)</label>
+              <input type="text" value="STM-8492" readonly class="w-full rounded-xl border border-slate-200 bg-slate-100 px-3.5 py-2.5 text-sm font-mono font-extrabold text-ocean-900" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Email Address</label>
+              <input type="email" value="devon.marsh@example.com" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-500 mb-1">WhatsApp / Mobile Number (Jamaica)</label>
+              <input type="tel" value="+1 (876) 555-0194" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Jamaica TRN (Required for Customs > $100)</label>
+              <input type="text" value="124-889-302" class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-mono font-semibold" />
+            </div>
+            <div>
+              <label class="block text-xs font-bold uppercase text-slate-500 mb-1">Home Parish</label>
+              <select class="w-full rounded-xl border border-slate-300 px-3.5 py-2.5 text-sm font-semibold">
+                <option selected>St. Mary</option>
+                <option>Portland</option>
+                <option>St. Ann</option>
+                <option>Kingston &amp; St. Andrew</option>
+                <option>St. James</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" class="bg-gradient-to-r from-indigo-900 to-emerald-700 text-white font-extrabold px-6 py-3 rounded-xl shadow transition">
+            Update Profile Details
+          </button>
+        </form>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ===================================================================== -->
+  <!-- FOOTER: MAIN BRANCH + SMALLER BRANCH COLUMNS + SOCIALS + WHATSAPP     -->
+  <!-- ===================================================================== -->
+  <footer class="bg-gradient-to-b from-ocean-950 via-sky-950 to-teal-950 text-cyan-100 border-t border-teal-800/60 mt-auto">
+    <div class="w-full max-w-[1600px] mx-auto px-4 sm:px-6 lg:px-10 py-12 space-y-10">
+
+      <!-- TOP TIER: SHIPPING COMPANY MAIN BRANCH & DIRECT CONTACT -->
+      <div class="bg-white/5 backdrop-blur-md border border-cyan-500/25 rounded-3xl p-6 sm:p-8 grid lg:grid-cols-12 gap-6 items-center">
+        <div class="lg:col-span-7 space-y-2">
+          <div class="inline-flex items-center gap-2 bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs font-extrabold px-3 py-1 rounded-full">
+            <i data-lucide="building-2" class="w-3.5 h-3.5"></i>
+            MAIN HEADQUARTERS &amp; SORTING HUB
+          </div>
+          <h3 class="text-xl sm:text-2xl font-black text-white">EastCoast Express JA — Annotto Bay Central Hub (St. Mary)</h3>
+          <p class="text-sm text-cyan-100/90">
+            <strong>Address:</strong> Lot 12 Station Road &amp; Main Street Plaza, Annotto Bay, St. Mary, Jamaica W.I.
+          </p>
+          <p class="text-xs text-cyan-200/80">
+            <strong>Operating Hours:</strong> Mon – Fri: 8:30 AM – 6:00 PM • Saturday: 9:00 AM – 4:00 PM • Sunday: Closed
+          </p>
+        </div>
+
+        <div class="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col xl:flex-row items-stretch sm:items-center justify-end gap-3">
+          <a
+            href="https://wa.me/18765550194"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs sm:text-sm px-5 py-3 rounded-xl shadow-md transition flex items-center justify-center gap-2"
+          >
+            <i data-lucide="message-circle" class="w-4 h-4"></i>
+            WhatsApp: +1 (876) 555-0194
+          </a>
+          <a
+            href="mailto:support@eastcoastexpressja.com"
+            class="bg-white/10 hover:bg-white/20 border border-white/15 text-white font-bold text-xs sm:text-sm px-5 py-3 rounded-xl transition flex items-center justify-center gap-2"
+          >
+            <i data-lucide="mail" class="w-4 h-4 text-cyan-300"></i>
+            support@eastcoastexpressja.com
+          </a>
+        </div>
+      </div>
+
+      <!-- MIDDLE TIER: OTHER AVAILABLE BRANCHES SMALLER UNDERNEATH IN COLUMNS -->
+      <div class="space-y-4">
+        <p class="text-[11px] font-extrabold uppercase tracking-widest text-emerald-400">Regional Pickup &amp; Drop-Off Branches (Portland &amp; St. Mary)</p>
+        <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4 text-xs">
+          <div class="bg-black/20 rounded-2xl p-3.5 border border-white/10 space-y-1">
+            <h4 class="font-bold text-white text-xs">Port Antonio Branch</h4>
+            <p class="text-[11px] text-cyan-200/80">14 Harbour Street, Port Antonio, Portland</p>
+            <p class="text-[11px] text-emerald-400 font-semibold">Tel: (876) 555-0141</p>
+          </div>
+
+          <div class="bg-black/20 rounded-2xl p-3.5 border border-white/10 space-y-1">
+            <h4 class="font-bold text-white text-xs">Buff Bay Branch</h4>
+            <p class="text-[11px] text-cyan-200/80">Shop 4, Buff Bay Plaza, Portland</p>
+            <p class="text-[11px] text-emerald-400 font-semibold">Tel: (876) 555-0142</p>
+          </div>
+
+          <div class="bg-black/20 rounded-2xl p-3.5 border border-white/10 space-y-1">
+            <h4 class="font-bold text-white text-xs">Port Maria Branch</h4>
+            <p class="text-[11px] text-cyan-200/80">22 Kirk Street, Port Maria, St. Mary</p>
+            <p class="text-[11px] text-emerald-400 font-semibold">Tel: (876) 555-0143</p>
+          </div>
+
+          <div class="bg-black/20 rounded-2xl p-3.5 border border-white/10 space-y-1">
+            <h4 class="font-bold text-white text-xs">Highgate Pickup Hub</h4>
+            <p class="text-[11px] text-cyan-200/80">Main Road Town Centre, Highgate, St. Mary</p>
+            <p class="text-[11px] text-emerald-400 font-semibold">Tel: (876) 555-0144</p>
+          </div>
+
+          <div class="bg-black/20 rounded-2xl p-3.5 border border-white/10 space-y-1">
+            <h4 class="font-bold text-white text-xs">Oracabessa &amp; Knutsford</h4>
+            <p class="text-[11px] text-cyan-200/80">Main St. Drop-Point + Island-Wide Depots</p>
+            <p class="text-[11px] text-emerald-400 font-semibold">Tel: (876) 555-0145</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- BOTTOM TIER: SOCIAL MEDIA LINKS, CUSTOMER SERVICE & COPYRIGHT -->
+      <div class="border-t border-cyan-900/60 pt-6 flex flex-col md:flex-row items-center justify-between gap-4 text-xs text-cyan-200/80">
+        <div class="flex flex-wrap items-center gap-4">
+          <span>© 2026 EastCoast Express JA Logistics Ltd.</span>
+          <span class="hidden sm:inline">•</span>
+          <span>Customer Care: <a href="mailto:support@eastcoastexpressja.com" class="text-emerald-400 hover:underline font-semibold">support@eastcoastexpressja.com</a></span>
+        </div>
+
+        <!-- Social Media Links -->
+        <div class="flex items-center gap-2.5">
+          <span class="text-[11px] font-bold uppercase tracking-wider text-cyan-300 mr-1">Follow Us:</span>
+          <a href="#instagram" onclick="showToast('Opening @EastCoastExpressJA on Instagram')" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-emerald-600 text-white font-semibold transition flex items-center gap-1.5">
+            <i data-lucide="instagram" class="w-3.5 h-3.5"></i> Instagram
+          </a>
+          <a href="#facebook" onclick="showToast('Opening EastCoast Express JA on Facebook')" class="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-sky-600 text-white font-semibold transition flex items-center gap-1.5">
+            <i data-lucide="facebook" class="w-3.5 h-3.5"></i> Facebook
+          </a>
+          <a href="#whatsapp" onclick="toggleChatWidget(true)" class="px-3 py-1.5 rounded-xl bg-emerald-600/30 border border-emerald-400/40 hover:bg-emerald-600 text-emerald-200 hover:text-white font-semibold transition flex items-center gap-1.5">
+            <i data-lucide="message-square" class="w-3.5 h-3.5"></i> WhatsApp
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </footer>
+
+  <!-- ===================================================================== -->
+  <!-- FLOATING CUSTOMER SERVICE ONLINE CHAT BOX TOGGLE                      -->
+  <!-- ===================================================================== -->
+  <div class="fixed bottom-5 right-5 z-40 flex flex-col items-end gap-3">
+    <!-- Expandable Chat Window -->
+    <div id="live-chat-window" class="hidden w-80 sm:w-96 bg-white rounded-3xl shadow-2xl border border-teal-200 overflow-hidden flex flex-col">
+      <!-- Chat Header -->
+      <div class="bg-gradient-to-r from-ocean-900 via-sky-900 to-emerald-800 text-white p-4 flex items-center justify-between">
+        <div class="flex items-center gap-2.5">
+          <div class="w-9 h-9 rounded-xl bg-emerald-500 text-ocean-950 flex items-center justify-center font-black">
+            <i data-lucide="headset" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <p class="font-extrabold text-sm leading-tight">EastCoast Live Support</p>
+            <p class="text-[11px] text-emerald-300 flex items-center gap-1">
+              <span class="w-1.5 h-1.5 rounded-full bg-emerald-400 animate-pulse"></span>
+              Online • Portland &amp; St. Mary Desk
+            </p>
+          </div>
+        </div>
+        <button onclick="toggleChatWidget(false)" class="p-1.5 rounded-xl bg-white/10 hover:bg-white/20 text-white">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- Chat Messages Feed -->
+      <div id="chat-messages-feed" class="p-4 h-64 overflow-y-auto space-y-3 bg-slate-50 text-xs">
+        <div class="bg-white border border-slate-200 rounded-2xl rounded-tl-none p-3 text-slate-700 shadow-2xs">
+          <p class="font-bold text-ocean-950 mb-0.5">Shanice (Customer Care)</p>
+          <p>Wah gwaan Devon! 👋 How can we help with your US/UK packages, customs duty, or Knutsford Express delivery today?</p>
+        </div>
+      </div>
+
+      <!-- Quick Topic Chips -->
+      <div class="px-3 py-2 bg-white border-t border-slate-100 flex flex-wrap gap-1.5">
+        <button type="button" onclick="sendQuickChat('Where is my package ECE-88412?')" class="text-[11px] font-semibold bg-sky-50 hover:bg-sky-100 text-sky-900 px-2.5 py-1 rounded-lg border border-sky-200">
+          Track ECE-88412
+        </button>
+        <button type="button" onclick="sendQuickChat('What is my US Miami suite address?')" class="text-[11px] font-semibold bg-emerald-50 hover:bg-emerald-100 text-emerald-900 px-2.5 py-1 rounded-lg border border-emerald-200">
+          My Suite Address
+        </button>
+        <button type="button" onclick="sendQuickChat('How does Knutsford Express delivery work?')" class="text-[11px] font-semibold bg-teal-50 hover:bg-teal-100 text-teal-900 px-2.5 py-1 rounded-lg border border-teal-200">
+          Knutsford Rates
+        </button>
+      </div>
+
+      <!-- Chat Input Form -->
+      <form onsubmit="handleChatSubmit(event)" class="p-3 bg-white border-t border-slate-200 flex items-center gap-2">
+        <input
+          type="text"
+          id="chat-input-field"
+          placeholder="Type your message..."
+          class="flex-1 rounded-xl border border-slate-300 px-3 py-2 text-xs focus:border-emerald-600 focus:outline-none"
+        />
+        <button type="submit" class="bg-emerald-600 hover:bg-emerald-500 text-white p-2 rounded-xl transition">
+          <i data-lucide="send" class="w-4 h-4"></i>
+        </button>
+      </form>
+    </div>
+
+    <!-- Chat Toggle Pill Button -->
+    <button
+      onclick="toggleChatWidget()"
+      class="bg-gradient-to-r from-ocean-900 via-sky-800 to-emerald-700 hover:from-ocean-800 hover:to-emerald-600 text-white font-extrabold text-xs sm:text-sm px-4 py-3 rounded-full shadow-2xl border border-emerald-400/40 flex items-center gap-2.5 transition transform hover:scale-105"
+    >
+      <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+      <i data-lucide="message-circle" class="w-5 h-5 text-emerald-300"></i>
+      <span>Live Chat</span>
+    </button>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- LIVE TRACKING MODAL                                                   -->
+  <!-- ===================================================================== -->
+  <div id="tracking-modal" class="fixed inset-0 z-50 hidden bg-ocean-950/75 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-lg w-full shadow-2xl border border-cyan-200 overflow-hidden">
+      <div class="bg-gradient-to-r from-ocean-900 to-teal-900 text-white p-5 flex items-center justify-between">
+        <div>
+          <span class="text-[11px] font-extrabold uppercase tracking-wider text-emerald-300">Live SMS &amp; WhatsApp Telemetry</span>
+          <h3 class="text-lg font-black font-mono" id="track-modal-id">ECE-88412</h3>
+        </div>
+        <button onclick="document.getElementById('tracking-modal').classList.add('hidden')" class="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-white">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+      <div class="p-6 space-y-4">
+        <div class="bg-sky-50 rounded-2xl p-3.5 border border-sky-200 text-xs flex justify-between">
+          <div><span class="text-slate-500 block">Contents</span><strong id="track-modal-item" class="text-ocean-950">Apple MacBook Air M3</strong></div>
+          <div class="text-right"><span class="text-slate-500 block">Destination</span><strong id="track-modal-dest" class="text-emerald-700">Annotto Bay Hub</strong></div>
+        </div>
+        <div id="track-modal-timeline" class="space-y-3 pl-2"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT APPLICATION LOGIC                                          -->
+  <!-- ===================================================================== -->
+  <script>
+    // -----------------------------------------------------------------------
+    // 1. PER-PAGE BLUE/GREEN COLOR THEMES
+    // -----------------------------------------------------------------------
+    const pageThemes = {
+      home: {
+        label: 'Theme: Ocean & Emerald',
+        bodyBg: 'bg-sky-50/40',
+        headerGrad: 'from-ocean-900 via-sky-900 to-teal-900'
+      },
+      packages: {
+        label: 'Theme: Royal Cobalt & Seafoam',
+        bodyBg: 'bg-cyan-50/40',
+        headerGrad: 'from-blue-950 via-cyan-900 to-emerald-900'
+      },
+      shopforyou: {
+        label: 'Theme: Sapphire & Mint',
+        bodyBg: 'bg-emerald-50/35',
+        headerGrad: 'from-sky-950 via-blue-900 to-emerald-800'
+      },
+      payments: {
+        label: 'Theme: Deep Teal & Aqua',
+        bodyBg: 'bg-teal-50/45',
+        headerGrad: 'from-teal-950 via-teal-800 to-emerald-800'
+      },
+      addresses: {
+        label: 'Theme: Navy & Tropical Green',
+        bodyBg: 'bg-blue-50/40',
+        headerGrad: 'from-ocean-950 via-blue-950 to-emerald-900'
+      },
+      preferences: {
+        label: 'Theme: Jade & Cyan',
+        bodyBg: 'bg-teal-50/35',
+        headerGrad: 'from-teal-900 via-cyan-800 to-emerald-800'
+      },
+      profile: {
+        label: 'Theme: Indigo & Sea Green',
+        bodyBg: 'bg-indigo-50/35',
+        headerGrad: 'from-indigo-950 via-blue-900 to-teal-900'
+      }
+    };
+
+    // -----------------------------------------------------------------------
+    // 2. BRAND DEALS CAROUSEL DATA (AUTO + SWITCH OPERATED)
+    // -----------------------------------------------------------------------
+    const brandDeals = [
+      {
+        brand: "Victoria's Secret",
+        badge: 'SEMI-ANNUAL & HOLIDAY SALE • UP TO 60% OFF',
+        headline: "Victoria's Secret Mists, Lotions & Sleepwear — Shipped Fast to Jamaica!",
+        subtext: 'Shop $6.99 Fragrance Mists & $25 Pajama Sets. Use your US Miami Suite (STM-8492) or let our Shop For You team order with JMD payment.',
+        bgGradient: 'bg-gradient-to-r from-sky-950 via-teal-900 to-emerald-900',
+        accentTag: 'Free US Warehouse Shipping on $50+',
+        sampleUrl: 'https://www.victoriassecret.com/us/',
+        sampleItem: "Victoria's Secret Bombshell Fragrance & Lotion Bundle",
+        samplePrice: 58.00
+      },
+      {
+        brand: 'Amazon Black Friday & Cyber Deals',
+        badge: 'LIGHTNING TECH & HOME DEALS • UP TO 50% OFF',
+        headline: 'Amazon Black Friday Doorbusters: Fire TV, Echo, Laptops & Kitchen Tech',
+        subtext: 'Consolidate multiple Amazon boxes into one EastCoast Express shipment to slash weight costs and clear under the US$100 duty-free threshold.',
+        bgGradient: 'bg-gradient-to-r from-ocean-950 via-blue-900 to-cyan-900',
+        accentTag: '2x Weekly Miami-to-Kingston Cargo Flights',
+        sampleUrl: 'https://www.amazon.com/blackfriday',
+        sampleItem: 'Amazon Fire HD 10 Tablet (Black Friday Deal)',
+        samplePrice: 74.99
+      },
+      {
+        brand: 'SHEIN Mega Haul',
+        badge: 'UP TO 70% OFF FASHION, SHOES & HOME',
+        headline: 'SHEIN Seasonal Mega Sale — Consolidate All Your Haul Bags & Save 35%!',
+        subtext: 'Ordering 15+ outfits? Our Miami warehouse repacks bulky SHEIN bags into a single compact parcel for St. Mary, Portland, or Knutsford delivery.',
+        bgGradient: 'bg-gradient-to-r from-teal-950 via-emerald-900 to-sky-900',
+        accentTag: 'Free Poly-Bag Repack Consolidation',
+        sampleUrl: 'https://us.shein.com/',
+        sampleItem: 'SHEIN 10-Piece Women & Resort Wear Haul',
+        samplePrice: 82.00
+      },
+      {
+        brand: "The Children's Place",
+        badge: 'BIG KIDS & BABY SALE • UP TO 60% OFF SITEWIDE',
+        headline: "The Children's Place: School Uniforms, Graphic Tees & Denim from $4.99",
+        subtext: 'Stock up on kids apparel with zero US sales tax at our Doral, Miami warehouse. Fast pickup in Annotto Bay, Port Antonio, Buff Bay & Port Maria.',
+        bgGradient: 'bg-gradient-to-r from-blue-950 via-sky-900 to-emerald-800',
+        accentTag: 'Tax-Free US Forwarding Address',
+        sampleUrl: 'https://www.childrensplace.com/us/home',
+        sampleItem: "The Children's Place Kids Uniform & Denim Value Pack",
+        samplePrice: 64.50
+      }
+    ];
+
+    // -----------------------------------------------------------------------
+    // 3. APPLICATION STATE
+    // -----------------------------------------------------------------------
+    const state = {
+      activePage: 'home',
+      bannerIndex: 0,
+      bannerAutoplay: true,
+      bannerTimer: null,
+      fxRate: 158.50,
+      calcOrigin: 'US',
+      currentDueUsd: 68.50,
+      intlShippingChoice: 'Standard Air ($3.75/lb)',
+      deliveryMode: 'branch',
+      deliveryDestination: 'Annotto Bay Main Hub (St. Mary)',
+      deliveryFeeJmd: 0,
+      dedicatedPayMethod: 'wipay',
+      packages: [
+        {
+          id: 'ECE-88412',
+          merchant: 'Apple Store US',
+          description: 'MacBook Air M3 13" + USB-C Hub',
+          origin: 'US Miami',
+          weight: 5.5,
+          status: 'Ready for Pickup',
+          statusColor: 'emerald',
+          canConsolidate: false,
+          selected: false
+        },
+        {
+          id: 'ECE-90124',
+          merchant: 'Amazon Black Friday',
+          description: 'Anker 737 Power Bank & Fast Charger',
+          origin: 'US Miami',
+          weight: 3.0,
+          status: 'At US Warehouse',
+          statusColor: 'cyan',
+          canConsolidate: true,
+          selected: true
+        },
+        {
+          id: 'ECE-90159',
+          merchant: "Victoria's Secret",
+          description: 'Holiday Mist & Pajama Gift Set',
+          origin: 'US Miami',
+          weight: 3.5,
+          status: 'At US Warehouse',
+          statusColor: 'cyan',
+          canConsolidate: true,
+          selected: true
+        },
+        {
+          id: 'ECE-90203',
+          merchant: 'ASOS UK',
+          description: 'Linen Menswear 3-Piece Bundle',
+          origin: 'UK London',
+          weight: 4.0,
+          status: 'In Transit to JA',
+          statusColor: 'blue',
+          canConsolidate: false,
+          selected: false
+        }
+      ],
+      authorizedPersons: [
+        {
+          id: 1,
+          name: 'Keisha Campbell',
+          phone: '876-555-0188',
+          idType: "Driver's License",
+          idNumber: 'DL-4928104'
+        }
+      ],
+      sfyRequests: [
+        {
+          id: 'SFY-304',
+          item: 'DeWalt 20V MAX Cordless Drill Kit',
+          notes: 'Standard US Charger (110V)',
+          totalUsd: 198.50,
+          status: 'Quote Ready - Pay Now'
+        },
+        {
+          id: 'SFY-299',
+          item: 'Zara UK Tailored Blazer',
+          notes: 'Navy Blue, Size 40R',
+          totalUsd: 142.00,
+          status: 'Order Placed with Store'
+        }
+      ],
+      trackingData: {
+        'ECE-88412': {
+          item: 'Apple MacBook Air M3 + Hub (5.5 lbs)',
+          destination: 'Annotto Bay Main Hub (St. Mary)',
+          steps: [
+            { title: 'Ready for Pickup / Local Dispatch', time: 'Today, 09:42 AM', loc: 'Annotto Bay Central Hub, St. Mary', desc: 'Cleared customs and checked in. WhatsApp & SMS sent.' },
+            { title: 'Jamaica Customs Cleared', time: 'Yesterday, 03:15 PM', loc: 'Norman Manley Int’l Cargo, Kingston', desc: 'Duty & GCT cleared via JCA ASYCUDA.' },
+            { title: 'Received at US Miami Warehouse', time: '3 days ago', loc: 'Doral, Miami FL (Suite STM-8492)', desc: 'Weighed (5.5 lbs) and photographed.' }
+          ]
+        },
+        'ECE-90124': {
+          item: 'Anker 737 Power Bank (3.0 lbs)',
+          destination: 'US Miami Warehouse (Awaiting Consolidation)',
+          steps: [
+            { title: 'Held for Package Consolidation', time: 'Today, 10:05 AM', loc: 'Doral, Miami FL (Suite STM-8492)', desc: 'Ready to consolidate with ECE-90159.' }
+          ]
+        }
+      }
+    };
+
+    // -----------------------------------------------------------------------
+    // 4. NAVIGATION & PER-PAGE THEME SWITCHER
+    // -----------------------------------------------------------------------
+    function navigateTo(pageId) {
+      state.activePage = pageId;
+
+      // Hide all pages and show selected page
+      document.querySelectorAll('.page-view').forEach(el => el.classList.add('hidden'));
+      const target = document.getElementById(`page-${pageId}`);
+      if (target) target.classList.remove('hidden');
+
+      // Apply per-page Blue/Green color theme
+      const theme = pageThemes[pageId] || pageThemes.home;
+      const body = document.getElementById('app-body');
+      body.className = `${theme.bodyBg} text-slate-900 font-sans antialiased selection:bg-emerald-600 selection:text-white min-h-screen flex flex-col transition-colors duration-500`;
+
+      const header = document.getElementById('main-header');
+      header.className = `sticky top-0 z-40 bg-gradient-to-r ${theme.headerGrad} text-white shadow-lg border-b border-teal-700/40 transition-all duration-500`;
+
+      const badge = document.getElementById('active-theme-badge');
+      if (badge) {
+        badge.innerHTML = `<span class="w-2 h-2 rounded-full bg-emerald-400"></span> ${theme.label}`;
+      }
+
+      // Highlight active item in 3-line side drawer
+      document.querySelectorAll('.side-nav-btn').forEach(btn => {
+        const isMatch = btn.getAttribute('data-side-nav') === pageId;
+        if (isMatch) {
+          btn.classList.add('bg-emerald-600/30', 'border', 'border-emerald-400/40', 'text-white');
+          btn.classList.remove('text-cyan-100', 'hover:bg-white/10');
+        } else {
+          btn.classList.remove('bg-emerald-600/30', 'border', 'border-emerald-400/40', 'text-white');
+          btn.classList.add('text-cyan-100', 'hover:bg-white/10');
+        }
+      });
+
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      lucide.createIcons();
+    }
+
+    function toggleSideMenu() {
+      const drawer = document.getElementById('side-menu-drawer');
+      const backdrop = document.getElementById('side-menu-backdrop');
+      const isClosed = drawer.classList.contains('-translate-x-full');
+
+      if (isClosed) {
+        drawer.classList.remove('-translate-x-full');
+        backdrop.classList.remove('hidden');
+      } else {
+        drawer.classList.add('-translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+    }
+
+    function toggleCalculatorDrawer() {
+      const drawer = document.getElementById('calc-drawer');
+      const backdrop = document.getElementById('calc-drawer-backdrop');
+      const isClosed = drawer.classList.contains('translate-x-full');
+
+      if (isClosed) {
+        drawer.classList.remove('translate-x-full');
+        backdrop.classList.remove('hidden');
+        calculateLandingCost();
+      } else {
+        drawer.classList.add('translate-x-full');
+        backdrop.classList.add('hidden');
+      }
+      lucide.createIcons();
+    }
+
+    // -----------------------------------------------------------------------
+    // 5. BRAND DEALS AUTO & MANUAL SWITCH CAROUSEL
+    // -----------------------------------------------------------------------
+    function renderBannerSlide() {
+      const deal = brandDeals[state.bannerIndex];
+      const container = document.getElementById('banner-slide-content');
+      container.className = `p-6 sm:p-10 lg:p-12 min-h-[340px] lg:min-h-[380px] flex flex-col justify-between transition-all duration-500 ${deal.bgGradient}`;
+
+      container.innerHTML = `
+        <div class="grid lg:grid-cols-12 gap-8 items-center">
+          <div class="lg:col-span-8 space-y-4">
+            <div class="flex flex-wrap items-center gap-2.5">
+              <span class="bg-emerald-500 text-ocean-950 text-xs font-black uppercase tracking-wider px-3 py-1 rounded-full shadow">
+                ${deal.brand}
+              </span>
+              <span class="bg-white/15 border border-white/20 text-cyan-200 text-xs font-bold px-3 py-1 rounded-full">
+                ${deal.badge}
+              </span>
+            </div>
+
+            <h1 class="text-2xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-tight">
+              ${deal.headline}
+            </h1>
+
+            <p class="text-cyan-100/90 text-sm sm:text-base max-w-3xl leading-relaxed">
+              ${deal.subtext}
+            </p>
+
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <button
+                onclick="orderBrandDealViaShopForYou(${state.bannerIndex})"
+                class="bg-emerald-500 hover:bg-emerald-400 text-ocean-950 font-black px-5 py-3 rounded-xl text-xs sm:text-sm shadow-lg transition flex items-center gap-2"
+              >
+                <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                Shop ${deal.brand} via Shop For You
+              </button>
+              <button
+                onclick="navigateTo('addresses')"
+                class="bg-white/15 hover:bg-white/25 text-white border border-white/25 font-bold px-5 py-3 rounded-xl text-xs sm:text-sm transition flex items-center gap-2"
+              >
+              
